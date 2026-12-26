@@ -1,0 +1,10 @@
+{% extends "planner/base.html" %}
+{% block title %}Interview Practice | CareerPilot AI{% endblock %}
+{% block content %}
+<section class="panel">
+<h1>Interview practice</h1>
+<p>Use these questions to prepare clear, specific answers.</p>
+<ol>{% for question in questions %}<li>{{ question }}</li>{% endfor %}</ol>
+<a class="secondary" href="/">Back to home</a>
+</section>
+{% endblock %}
