@@ -11,8 +11,8 @@ CareerPilot AI is a Django web application for PDF resume skill analysis and int
 | `careerpilot/settings.py` | Django configuration, environment variables, database and static file settings |
 | `careerpilot/urls.py` | Routes home, resume analysis, interview practice and admin requests |
 | `careerpilot/wsgi.py` | WSGI entry point used by Gunicorn |
-| `planner/views.py` | Handles page requests, extracts PDF text and prepares results and interview questions |
-| `planner/skills.py` | Matches extracted text against a predefined list of skills |
+| `planner/views.py` | Handles page requests, extracts PDF text and prepares results and session-based interview questions |
+| `planner/skills.py` | Matches extracted text against predefined skills and selects related questions and roles |
 | `planner/templates/planner/` | Server-rendered pages and shared layout |
 | `planner/static/css/style.css` | Application styling |
 | `planner/models.py` | Defines the ResumeAnalysis model; the current analysis view does not save records |
@@ -29,6 +29,8 @@ flowchart TD
     Django --> Interview[Interview view]
     Analyze --> PDF[PyMuPDF text extraction]
     PDF --> Skills[Skill keyword matching]
+    Skills --> Session[Session skill names]
+    Session --> Interview
     Skills --> Results[Results template]
     Home --> Templates[HTML templates]
     Interview --> Templates
@@ -40,9 +42,9 @@ flowchart TD
 
 1. The user submits a PDF through the home page form.
 2. The analysis view extracts text with PyMuPDF and matches keywords using `detect_skills`.
-3. The results page shows detected skills and predefined role suggestions. Interview practice displays a fixed set of questions.
+3. The results page shows detected skills and predefined role suggestions. Interview practice uses the latest detected skills in the browser session to select relevant questions.
 
-The current implementation uses keyword matching and fixed suggestions. It does not call an external AI model or save uploaded resumes or analysis results to the database.
+The current implementation uses keyword matching and predefined question templates. It does not call an external AI model or save uploaded resumes or extracted text. Only recognized skill names are stored in the Django session. If no supported skills are found, the interview page prompts for another resume.
 
 ## Deployment
 
