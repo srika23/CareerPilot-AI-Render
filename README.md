@@ -2,6 +2,10 @@
 
 Django application for PDF resume skill analysis and interview practice.
 
+- [Live demo](https://careerpilot-ai-render.onrender.com/)
+- [Source repository](https://github.com/srika23/CareerPilot-AI-Render)
+- [Architecture](Architecture.md)
+
 ## Local development
 
 Create and activate a Python virtual environment, then run
