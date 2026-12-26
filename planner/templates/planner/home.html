@@ -1,0 +1,16 @@
+{% extends "planner/base.html" %}
+{% block title %}CareerPilot AI | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">YOUR CAREER COMPANION</p>
+  <h1>Take the next step in your career.</h1>
+  <p>Upload your PDF resume to identify skills and explore possible entry-level roles.</p>
+  <form action="/analyze/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="resume">Choose your resume (PDF)</label>
+    <input id="resume" type="file" name="resume" accept="application/pdf" required>
+    <button type="submit">Analyze Resume</button>
+  </form>
+  <a class="secondary" href="/interview/">Practice interview questions →</a>
+</section>
+{% endblock %}
