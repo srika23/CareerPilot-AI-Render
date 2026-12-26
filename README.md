@@ -2,6 +2,8 @@
 
 Django application for PDF resume skill analysis and interview practice.
 
+Upload a text-based PDF, select **Analyze Resume**, then open **Practice questions based on this resume**. Questions use the skills detected in the latest upload in your browser session. The app supports PDFs up to 10 MB and uses predefined questions. It does not call an external AI service.
+
 - [Live demo](https://careerpilot-ai-render.onrender.com/)
 - [Source repository](https://github.com/srika23/CareerPilot-AI-Render)
 - [Architecture](Architecture.md)
@@ -15,6 +17,8 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
+
+Run the automated tests with `python manage.py test planner`.
 
 ## Render deployment
 
