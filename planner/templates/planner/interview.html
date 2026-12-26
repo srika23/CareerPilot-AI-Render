@@ -3,8 +3,14 @@
 {% block content %}
 <section class="panel">
 <h1>Interview practice</h1>
-<p>Use these questions to prepare clear, specific answers.</p>
+{% if questions %}
+<p>Practice questions based on skills detected in your latest resume.</p>
+<ul class="chips">{% for skill in skills %}<li>{{ skill }}</li>{% endfor %}</ul>
 <ol>{% for question in questions %}<li>{{ question }}</li>{% endfor %}</ol>
-<a class="secondary" href="/">Back to home</a>
+{% else %}
+<p>Upload and analyze a PDF resume to generate questions based on its detected skills. If no supported skills were found, try a text-based PDF that lists your skills.</p>
+<a class="secondary" href="{% url 'home' %}">Upload a resume</a>
+{% endif %}
+<a class="secondary" href="{% url 'home' %}">Back to home</a>
 </section>
 {% endblock %}
