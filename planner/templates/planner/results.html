@@ -1,0 +1,15 @@
+{% extends "planner/base.html" %}
+{% block title %}Resume Results | CareerPilot AI{% endblock %}
+{% block content %}
+<section class="panel">
+<h1>Resume analysis</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if filename %}
+<p>File: <strong>{{ filename }}</strong></p>
+<h2>Skills detected ({{ skill_count }})</h2>
+{% if skills %}<ul class="chips">{% for skill in skills %}<li>{{ skill }}</li>{% endfor %}</ul>{% else %}<p>No matching skills found. Consider adding relevant skills to your resume.</p>{% endif %}
+<h2>Suggested role areas</h2><ul>{% for role in roles %}<li>{{ role }}</li>{% endfor %}</ul>
+{% endif %}
+<a class="secondary" href="/">Analyze another resume</a>
+</section>
+{% endblock %}
