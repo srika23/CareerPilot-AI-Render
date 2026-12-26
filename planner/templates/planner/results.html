@@ -9,6 +9,7 @@
 <h2>Skills detected ({{ skill_count }})</h2>
 {% if skills %}<ul class="chips">{% for skill in skills %}<li>{{ skill }}</li>{% endfor %}</ul>{% else %}<p>No matching skills found. Consider adding relevant skills to your resume.</p>{% endif %}
 <h2>Suggested role areas</h2><ul>{% for role in roles %}<li>{{ role }}</li>{% endfor %}</ul>
+{% if skills %}<a class="secondary" href="{% url 'interview' %}">Practice questions based on this resume →</a>{% endif %}
 {% endif %}
 <a class="secondary" href="/">Analyze another resume</a>
 </section>
